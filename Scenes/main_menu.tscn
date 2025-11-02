@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://kmiuuc3n8ej0"]
+
+[ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_ckog4"]
+[ext_resource type="Script" path="res://Scripts/Start.gd" id="1_nxx6t"]
+[ext_resource type="Script" path="res://Scripts/Optionselect.gd" id="2_mxuvj"]
+
+[node name="Main Menu" type="Node2D"]
+script = ExtResource("1_ckog4")
+
+[node name="Start" type="Button" parent="."]
+offset_left = 29.0
+offset_top = 43.0
+offset_right = 125.0
+offset_bottom = 74.0
+text = "Start Game"
+script = ExtResource("1_nxx6t")
+
+[node name="Quit" type="Button" parent="."]
+offset_left = 55.0
+offset_top = 126.0
+offset_right = 97.0
+offset_bottom = 157.0
+text = "Quit"
+
+[node name="Options" type="Button" parent="."]
+offset_left = 42.0
+offset_top = 85.0
+offset_right = 112.0
+offset_bottom = 116.0
+text = "Options"
+script = ExtResource("2_mxuvj")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 7.0
+offset_right = 162.0
+offset_bottom = 30.0
+text = "Silly First Game (0_0)"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(80, 93)
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[connection signal="pressed" from="Start" to="Start" method="_on_pressed"]
+[connection signal="pressed" from="Quit" to="Start" method="_on_quit_pressed"]

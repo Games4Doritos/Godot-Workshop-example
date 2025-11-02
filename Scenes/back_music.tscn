@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dy643o5ngwyog"]
+
+[ext_resource type="AudioStream" uid="uid://bxabvei1bqww6" path="res://Assets/Dreams Become Real.mp3" id="1_sobkg"]
+
+[node name="BackMusic" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_sobkg")
+autoplay = true

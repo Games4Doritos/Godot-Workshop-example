@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3 uid="uid://chif87wu2cuvl"]
+
+[sub_resource type="GDScript" id="GDScript_odsj0"]
+script/source = "extends HScrollBar
+
+@onready var music = $\"/root/BackMusic\"
+
+
+func _on_value_changed(value):
+	pass
+
+"
+
+[sub_resource type="GDScript" id="GDScript_nolxq"]
+script/source = "extends HScrollBar
+
+func _on_sfx_scroll_value_changed(value):
+	pass
+"
+
+[node name="Options" type="Node2D"]
+
+[node name="MusicScroll" type="HScrollBar" parent="."]
+offset_left = 67.0
+offset_top = 39.0
+offset_right = 152.0
+offset_bottom = 47.0
+script = SubResource("GDScript_odsj0")
+
+[node name="Label" type="Label" parent="MusicScroll"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = -29.0
+offset_right = 66.0
+offset_bottom = -6.0
+text = "MUSIC"
+
+[node name="SFX scroll" type="HScrollBar" parent="."]
+offset_left = 67.0
+offset_top = 82.0
+offset_right = 152.0
+offset_bottom = 90.0
+script = SubResource("GDScript_nolxq")
+
+[node name="Label" type="Label" parent="SFX scroll"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = -28.0
+offset_right = 64.0
+offset_bottom = -5.0
+text = "SFX"
+
+[connection signal="value_changed" from="MusicScroll" to="MusicScroll" method="_on_value_changed"]
+[connection signal="value_changed" from="SFX scroll" to="MusicScroll" method="_on_sfx_scroll_value_changed"]
